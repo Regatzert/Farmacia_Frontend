@@ -1,0 +1,207 @@
+<div class="pos-container">
+
+    <!-- IZQUIERDA -->
+
+    <div class="products-panel">
+
+        <h2>Productos</h2>
+
+        <input
+    [(ngModel)]="searchText"
+    placeholder="Buscar medicamento">
+
+<div class="scanner-container">
+
+    <input
+        [(ngModel)]="manualCode"
+        (keyup.enter)="searchByCode()"
+        placeholder="Código interno (MED-0001)">
+
+    <input
+        [(ngModel)]="barcodeInput"
+        (keyup.enter)="scanBarcode()"
+        placeholder="Escanear código de barras">
+
+    <input
+        [(ngModel)]="qrInput"
+        (keyup.enter)="scanQr()"
+        placeholder="Escanear código QR">
+
+</div>
+
+        <input
+            [(ngModel)]="searchText"
+            placeholder="Buscar medicamento">
+
+        <div
+            class="product-card"
+            *ngFor="let product of filteredProducts"
+            (click)="addToCart(product)">
+
+            <h4>{{product.name}}</h4>
+
+            <span>
+                Stock: {{product.stock}}
+            </span>
+
+            <strong>
+                S/. {{product.price}}
+            </strong>
+
+        </div>
+
+    </div>
+
+    <!-- DERECHA -->
+
+    <div class="cart-panel">
+
+        <!-- Cliente -->
+
+        <div class="client-section">
+
+            <h3>Cliente</h3>
+
+            <select [(ngModel)]="selectedClient">
+
+                <option [ngValue]="null">
+                    Cliente General
+                </option>
+
+                <option
+                    *ngFor="let client of clients"
+                    [ngValue]="client">
+
+                    {{client.name}}
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- Carrito -->
+
+        <h2>Carrito</h2>
+
+        <div
+    class="cart-item"
+    *ngFor="let item of cart">
+
+    <div class="item-info">
+
+        <strong>
+            {{item.product.name}}
+        </strong>
+
+        <small>
+            Código: {{item.product.code}}
+        </small>
+
+        <small>
+            S/. {{item.product.price}}
+        </small>
+
+    </div>
+
+    <div class="actions">
+
+        <button
+            (click)="decrease(item)">
+            -
+        </button>
+
+        <span>
+            {{item.quantity}}
+        </span>
+
+        <button
+            (click)="increase(item)">
+            +
+        </button>
+
+    </div>
+
+    <div class="item-total">
+
+        S/.
+        {{
+          (item.product.price * item.quantity)
+          .toFixed(2)
+        }}
+
+    </div>
+
+</div>
+
+        <!-- Descuento -->
+
+        <div class="discount-section">
+
+            <label>Descuento (%)</label>
+
+            <input
+                type="number"
+                min="0"
+                max="100"
+                [(ngModel)]="discount">
+
+        </div>
+
+        <!-- Método de Pago -->
+
+        <div class="payment-section">
+
+            <label>Método de Pago</label>
+
+            <select
+                [(ngModel)]="selectedPaymentMethod">
+
+                <option
+                    *ngFor="let method of paymentMethods">
+
+                    {{method}}
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- Resumen -->
+
+        <div class="summary">
+
+            <p>
+                Subtotal:
+                S/. {{subtotal.toFixed(2)}}
+            </p>
+
+            <p>
+                Descuento:
+                {{discount}}%
+            </p>
+
+            <p>
+                IGV:
+                S/. {{igv.toFixed(2)}}
+            </p>
+
+            <h2>
+                Total:
+                S/. {{total.toFixed(2)}}
+            </h2>
+
+            <button
+                class="pay-btn"
+                (click)="processSale()">
+
+                Procesar Venta
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,140 @@
+<div class="form-page">
+
+    <div class="page-header">
+
+        <h2>Nuevo Medicamento</h2>
+
+    </div>
+
+    <form
+        [formGroup]="productForm"
+        (ngSubmit)="saveProduct()">
+
+        <div class="form-card">
+
+            <div class="grid">
+
+                <div class="field">
+
+                    <label>Código</label>
+
+                    <input
+                        formControlName="code">
+
+                </div>
+
+                <div class="field">
+
+                    <label>Código Barras</label>
+
+                    <input
+                        formControlName="barcode">
+
+                </div>
+
+                <div class="field full">
+
+                    <label>Nombre</label>
+
+                    <input
+                        formControlName="name">
+
+                </div>
+
+                <div class="field full">
+
+                    <label>Principio Activo</label>
+
+                    <input
+                        formControlName="activeIngredient">
+
+                </div>
+
+                <div class="field">
+
+                    <label>Precio Compra</label>
+
+                    <input
+                        type="number"
+                        formControlName="purchasePrice">
+
+                </div>
+
+                <div class="field">
+
+                    <label>Precio Venta</label>
+
+                    <input
+                        type="number"
+                        formControlName="salePrice">
+
+                </div>
+
+                <div class="field">
+
+                    <label>Stock</label>
+
+                    <input
+                        type="number"
+                        formControlName="stock">
+
+                </div>
+
+                <div class="field">
+
+                    <label>Stock Mínimo</label>
+
+                    <input
+                        type="number"
+                        formControlName="minimumStock">
+
+                </div>
+
+                <div class="field">
+
+                    <label>Lote</label>
+
+                    <input
+                        formControlName="batch">
+
+                </div>
+
+                <div class="field">
+
+                    <label>Vencimiento</label>
+
+                    <input
+                        type="date"
+                        formControlName="expirationDate">
+
+                </div>
+
+                <div class="field full">
+
+                    <label>Imagen</label>
+
+                    <input
+                        type="file"
+                        (change)="onFileSelected($event)">
+
+                </div>
+
+            </div>
+
+            <div class="actions">
+
+                <button
+                    type="submit"
+                    class="save-btn">
+
+                    Guardar Producto
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>

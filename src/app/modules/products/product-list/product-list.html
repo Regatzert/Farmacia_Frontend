@@ -1,0 +1,70 @@
+<div class="product-page">
+
+    <div class="page-header">
+
+        <h2>Productos</h2>
+
+        <button class="new-btn", routerLink="/products/new">
+
+            Nuevo Producto
+
+        </button>
+
+    </div>
+
+    <div class="search-box">
+
+        <input
+            placeholder="Buscar producto...">
+
+    </div>
+
+    <div class="table-card">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Stock</th>
+                    <th>Vencimiento</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr
+                    *ngFor="let p of products">
+
+                    <td>{{p.code}}</td>
+                    <td>{{p.name}}</td>
+                    <td>{{p.stock}}</td>
+                    <td>{{p.expiration}}</td>
+                    <td>S/. {{p.salePrice}}</td>
+
+                    <td>
+
+                        <span class="status">
+
+                            Activo
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

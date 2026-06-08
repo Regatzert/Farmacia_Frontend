@@ -1,0 +1,58 @@
+<div class="sidebar" [class.collapsed]="collapsed()">
+
+    <div class="logo">
+        <img src="assets/logo_imagen_demo.jpg" alt="Logo" class="logo-img">
+        <span *ngIf="!collapsed()">Farmacia ERP</span>
+
+        <button class="toggle-btn" (click)="toggleSidebar()">
+            <i class="pi" [class.pi-angle-left]="!collapsed()"
+               [class.pi-angle-right]="collapsed()"></i>
+        </button>
+
+    </div>
+
+    <ul>
+
+        <li routerLink="/">
+            <i class="pi pi-home"></i>
+            <span *ngIf="!collapsed()">Dashboard</span>
+        </li>
+
+        <li routerLink="/pos">
+            <i class="pi pi-shopping-cart"></i>
+            <span *ngIf="!collapsed()">POS</span>
+        </li>
+
+        <li routerLink="/products">
+            <i class="pi pi-box"></i>
+            <span *ngIf="!collapsed()">Productos</span>
+        </li>
+
+        <li routerLink="/inventario">
+            <i class="pi pi-warehouse"></i>
+            <span *ngIf="!collapsed()">Inventario</span>
+        </li>
+
+        <li>
+            <i class="pi pi-truck"></i>
+            <span *ngIf="!collapsed()">Compras</span>
+        </li>
+
+        <li>
+            <i class="pi pi-users"></i>
+            <span *ngIf="!collapsed()">Clientes</span>
+        </li>
+
+        <li>
+            <i class="pi pi-chart-bar"></i>
+            <span *ngIf="!collapsed()">Reportes</span>
+        </li>
+
+        <li>
+            <i class="pi pi-cog"></i>
+            <span *ngIf="!collapsed()">Administración</span>
+        </li>
+
+    </ul>
+
+</div>
